@@ -118,6 +118,6 @@ document
         `Demo report accepted for ${service}`;
 
       document.getElementById("summary").value = "";
-      document.getElementById("serviceSelect").selectedIndex = 0;
+      document.getElementById("serviceSelect").selectedIndex = ;
     }
 });

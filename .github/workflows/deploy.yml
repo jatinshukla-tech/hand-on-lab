@@ -1,0 +1,74 @@
+name: Deploy Website
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  SITE_DIR: site
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  validate:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check required files exist
+        run: |
+          [ -s "$SITE_DIR/index.html" ] || { echo "index.html missing or empty"; exit 1; }
+          [ -s "$SITE_DIR/styles.css" ] || { echo "styles.css missing or empty"; exit 1; }
+          [ -s "$SITE_DIR/app.js" ] || { echo "app.js missing or empty"; exit 1; }
+
+      - name: Check heading text
+        run: |
+          grep -q "Service Status Dashboard" "$SITE_DIR/index.html" || {
+            echo "Missing heading: Service Status Dashboard"
+            exit 1
+          }
+
+      - name: Check form ID
+        run: |
+          grep -q 'id="incident-form"' "$SITE_DIR/index.html" || {
+            echo "Missing form ID: incident-form"
+            exit 1
+          }
+
+      - name: Validate JavaScript Syntax
+        run: |
+          node --check "$SITE_DIR/app.js"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+  deploy:
+
+    needs: validate
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    permissions:
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

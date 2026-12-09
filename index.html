@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Status Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Service Status Dashboard</h1>
+            <p>IT Operations · Demo Environment</p>
+        </div>
+
+        <span class="release">Release v1</span>
+    </header>
+
+    <section class="alert">
+        Some services are affected
+    </section>
+
+    <section class="stats">
+        <div class="stat operational">
+            <strong>1</strong> Operational
+        </div>
+
+        <div class="stat degraded">
+            <strong>1</strong> Degraded
+        </div>
+
+        <div class="stat outage">
+            <strong>1</strong> Outage
+        </div>
+    </section>
+
+    <section class="service-section">
+        <div class="service-header">
+            <h2>Service Status</h2>
+
+            <div>
+                <label for="filter">Filter by status</label>
+                <select id="filter">
+                    <option value="all">All statuses</option>
+                    <option value="Operational">Operational</option>
+                    <option value="Degraded">Degraded</option>
+                    <option value="Outage">Outage</option>
+                </select>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Latest Update</th>
+                </tr>
+            </thead>
+
+            <tbody id="service-table-body"></tbody>
+        </table>
+
+        <p id="empty-message" class="empty-message"></p>
+    </section>
+
+    <section class="incident-section">
+        <h2>Report an Incident</h2>
+
+        <form id="incident-form">
+
+            <div class="form-group">
+                <label for="serviceSelect">Service</label>
+
+                <select id="serviceSelect">
+                    <option value="">Select a service</option>
+                    <option>Employee Portal</option>
+                    <option>Payments API</option>
+                    <option>Notification Service</option>
+                </select>
+
+                <small class="error" id="serviceError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="summary">Incident Summary</label>
+
+                <textarea
+                    id="summary"
+                    rows="4"
+                    placeholder="Describe what happened (10-120 characters)"
+                ></textarea>
+
+                <small class="error" id="summaryError"></small>
+            </div>
+
+            <button type="submit">
+                Submit Demo Report
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+    </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

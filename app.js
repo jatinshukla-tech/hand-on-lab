@@ -41,7 +41,8 @@ function renderServices(selectedStatus = "all") {
 
   filtered.forEach(service => {
 
-    const row = document.createElement("tr
+    const row = document.createElement("tr");
+
     const badgeClass =
       service.status === "Operational"
         ? "badge-operational"
